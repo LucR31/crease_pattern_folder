@@ -15,7 +15,7 @@ MADE_BASIS_KEY = "origami_made_basis"
 BAKE_PREFIX = "Fold_"
 
 
-# ----------------------------------------------------------------------------- rest shape
+# -----------------------------------------------------------------------------
 
 
 def store_rest_positions(obj, coords) -> None:
@@ -38,7 +38,7 @@ def load_rest_positions(obj, n_vertices: int) -> Optional[np.ndarray]:
     return arr.reshape(-1, 3)
 
 
-# ----------------------------------------------------------------------------- shape keys
+# -----------------------------------------------------------------------------
 
 
 def clear_baked_keys(obj) -> None:

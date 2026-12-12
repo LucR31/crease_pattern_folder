@@ -45,6 +45,13 @@ what keeps large folds from tangling.
   Re-import or re-add creases after changing the topology.
 * The flat sheet the folds start from is remembered on the object (`Set Current Shape as Flat` re-captures it).
 
+## Acknowledgements
+
+This add-on was **inspired by [Origami Simulator](https://github.com/amandaghassaei/OrigamiSimulator) by
+Amanda Ghassaei** (MIT License) and the paper *Fast, Interactive Origami Simulation using GPU Computation*
+(Ghassaei, Demaine, Gershenfeld, 7OSME 2018), which showed that origami can be simulated by combining
+edge-length and crease-angle constraints. This is an independent implementation for Blender (Python/numpy). The FOLD file format is by Erik Demaine, Jason Ku and Robert Lang.
+
 ## For developers
 
 ### Folder structure
@@ -61,7 +68,6 @@ what keeps large folds from tangling.
 * [operators/](operators/): `add_crease`, `apply_folds`, `import_fold`, `reset_op`, `common`
 * [properties/](properties/): `crease_props.py`
 * [ui/](ui/): `panel.py`
-* [tools/](tools/): `make_miura_fold.py`, `svg_to_fold.py` (SVG crease pattern → FOLD)
 * `blender_manifest.toml`: Blender extension manifest
 
 ### Building the extension (Blender 4.2+)
