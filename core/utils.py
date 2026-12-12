@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Helpers that talk to Blender objects (custom properties and shape keys).
 
@@ -60,10 +59,14 @@ def clear_baked_keys(obj) -> None:
 
 def has_baked_keys(obj) -> bool:
     keys = obj.data.shape_keys
-    return keys is not None and any(kb.name.startswith(BAKE_PREFIX) for kb in keys.key_blocks)
+    return keys is not None and any(
+        kb.name.startswith(BAKE_PREFIX) for kb in keys.key_blocks
+    )
 
 
-def bake_shape_keys(obj, coords_list: List[np.ndarray], frame_start: int, frame_end: int) -> None:
+def bake_shape_keys(
+    obj, coords_list: List[np.ndarray], frame_start: int, frame_end: int
+) -> None:
     """
     One shape key per folding step, cross-faded with keyframes so the mesh
     passes through every step in order. The mesh itself stays flat (Basis).

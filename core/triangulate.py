@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Polygon triangulation for the solver (pure numpy).
 
@@ -115,7 +114,9 @@ def triangulate_polygon(coords, normal=None):
             for p in range(m):
                 ia, ib, ic = order[p - 1], order[p], order[(p + 1) % m]
                 a, b, c = pts[ia], pts[ib], pts[ic]
-                crosses.append((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]))
+                crosses.append(
+                    (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+                )
             best = int(np.argmax(crosses))
         ia, ib, ic = order[best - 1], order[best], order[(best + 1) % m]
         tris.append((ia, ib, ic))

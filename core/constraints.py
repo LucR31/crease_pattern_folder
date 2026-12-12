@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Constraints used by the folding solvers.
 
@@ -20,7 +19,9 @@ import numpy as np
 from .edge_utils import hinge_angles_and_gradients, wrap_angle
 
 EPS = 1e-12
-MAX_ANGLE_STEP = 0.35  # rad: largest angle correction of one projection (keeps PBD from blowing up)
+MAX_ANGLE_STEP = (
+    0.35  # rad: largest angle correction of one projection (keeps PBD from blowing up)
+)
 
 
 def color_batches(vertex_sets):
@@ -82,7 +83,9 @@ class Constraint(ABC):
 class EdgeLengthConstraint(Constraint):
     """Keeps every edge at its rest length (paper does not stretch)."""
 
-    def __init__(self, edges, rest_lengths, stiffness: float = 20.0, weight: float = 1.0):
+    def __init__(
+        self, edges, rest_lengths, stiffness: float = 20.0, weight: float = 1.0
+    ):
         super().__init__(weight)
         self.edges = np.asarray(edges, dtype=int).reshape(-1, 2)
         self.rest = np.asarray(rest_lengths, dtype=float)
@@ -169,7 +172,9 @@ class CreaseConstraint(Constraint):
     def reset_tracking(self, P: np.ndarray) -> None:
         """Remember the current fold angles (call when the solver is (re)started)."""
         if len(self):
-            theta, _, _ = hinge_angles_and_gradients(P, self.hi, self.hj, self.hk, self.hl)
+            theta, _, _ = hinge_angles_and_gradients(
+                P, self.hi, self.hj, self.hk, self.hl
+            )
             self.theta = theta
 
     def _measure(self, P, idx=None):
@@ -203,7 +208,9 @@ class CreaseConstraint(Constraint):
             err = np.clip(self._error(theta, idx), -MAX_ANGLE_STEP, MAX_ANGLE_STEP)
             denom = np.einsum("hvc,hvc->h", grads, grads)
             ok = valid & (denom > EPS)
-            lam = np.where(ok, -self.relax[idx] * self.weight * err / np.where(ok, denom, 1.0), 0.0)
+            lam = np.where(
+                ok, -self.relax[idx] * self.weight * err / np.where(ok, denom, 1.0), 0.0
+            )
             dP = lam[:, None, None] * grads
             P[self.hi[idx]] += dP[:, 0]
             P[self.hj[idx]] += dP[:, 1]

@@ -1,14 +1,5 @@
 """
 Self-collision handling (pure numpy).
-
-The original implementation asked a BVH tree for the *nearest* face to each
-vertex. A mesh vertex is always touching its own faces (distance 0), so the
-nearest face was always an incident one, which was then skipped - no
-collision could ever be detected.
-
-Here every vertex is tested against every triangle it is NOT part of
-(bounding-box culling first, exact point/triangle distance second). Contacts
-push the vertex away and push the triangle back with the opposite force.
 """
 
 import numpy as np
@@ -72,7 +63,9 @@ def closest_point_on_triangles(p, a, b, c):
 class SelfCollision:
     """Repulsion between vertices and the triangles they are not part of."""
 
-    def __init__(self, triangles, n_vertices, threshold, strength, stiffness=100.0, block=256):
+    def __init__(
+        self, triangles, n_vertices, threshold, strength, stiffness=100.0, block=256
+    ):
         self.tris = np.asarray(triangles, dtype=int).reshape(-1, 3)
         self.n = n_vertices
         self.threshold = float(threshold)
@@ -106,7 +99,9 @@ class SelfCollision:
         for s in range(0, self.n, self.block):
             sl = slice(s, min(s + self.block, self.n))
             Pb = P[sl]
-            near = np.all((Pb[:, None, :] >= tmin[None]) & (Pb[:, None, :] <= tmax[None]), axis=2)
+            near = np.all(
+                (Pb[:, None, :] >= tmin[None]) & (Pb[:, None, :] <= tmax[None]), axis=2
+            )
             near &= ~self.incident[sl]
             vi, ti = np.nonzero(near)
             if len(vi) == 0:
@@ -129,7 +124,8 @@ class SelfCollision:
             direction = np.where(
                 safe[:, None],
                 diff / np.where(safe, d, 1.0)[:, None],
-                normals[ti] * np.where(
+                normals[ti]
+                * np.where(
                     np.einsum("ij,ij->i", p - centers[ti], normals[ti]) >= 0, 1.0, -1.0
                 )[:, None],
             )

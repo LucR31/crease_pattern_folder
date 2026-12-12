@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
 """
 FoldModel - everything the solvers need, built from plain arrays.
 
@@ -72,7 +71,9 @@ class FoldModel:
         # ---- anchor: the triangle nearest the centre stays put (no free spinning) ----
         if len(self.triangles):
             centroids = self.rest[self.triangles].mean(axis=1)
-            self.anchor = int(np.argmin(np.linalg.norm(centroids - self.rest.mean(axis=0), axis=1)))
+            self.anchor = int(
+                np.argmin(np.linalg.norm(centroids - self.rest.mean(axis=0), axis=1))
+            )
         else:
             self.anchor = 0
 
@@ -81,7 +82,9 @@ class FoldModel:
         for a, b, c in self.triangles:
             for u, v in ((a, b), (b, c), (c, a)):
                 edge_set.setdefault(_key(int(u), int(v)), len(edge_set))
-        self.edges = np.array(sorted(edge_set, key=edge_set.get), dtype=int).reshape(-1, 2)
+        self.edges = np.array(sorted(edge_set, key=edge_set.get), dtype=int).reshape(
+            -1, 2
+        )
         edge_len = np.linalg.norm(
             self.rest[self.edges[:, 1]] - self.rest[self.edges[:, 0]], axis=1
         )
@@ -124,9 +127,11 @@ class FoldModel:
         targets = np.asarray(targets, dtype=float)
         is_crease = np.asarray(is_crease, dtype=bool)
 
-        hinge_len = np.linalg.norm(
-            self.rest[hinges[:, 1]] - self.rest[hinges[:, 0]], axis=1
-        ) if len(hinges) else np.zeros(0)
+        hinge_len = (
+            np.linalg.norm(self.rest[hinges[:, 1]] - self.rest[hinges[:, 0]], axis=1)
+            if len(hinges)
+            else np.zeros(0)
+        )
         hinge_k = np.where(is_crease, crease_stiffness, facet_stiffness) * hinge_len
 
         # ---- constraints ------------------------------------------------------------------
@@ -143,7 +148,9 @@ class FoldModel:
     # ------------------------------------------------------------------ conversion
 
     def to_solver(self, coords) -> np.ndarray:
-        return (np.asarray(coords, dtype=float).reshape(-1, 3) - self.center) / self.scale
+        return (
+            np.asarray(coords, dtype=float).reshape(-1, 3) - self.center
+        ) / self.scale
 
     def to_world(self, P) -> np.ndarray:
         return P * self.scale + self.center
@@ -224,7 +231,9 @@ class FoldModel:
             np.add.at(K, e[:, 1], k)
         cc = self.crease_constraint
         if len(cc):
-            _, g, valid = hinge_angles_and_gradients(self.rest, cc.hi, cc.hj, cc.hk, cc.hl)
+            _, g, valid = hinge_angles_and_gradients(
+                self.rest, cc.hi, cc.hj, cc.hk, cc.hl
+            )
             gg = np.einsum("hvc,hvc->hv", g, g) * cc.k[:, None]
             for col in range(4):
                 np.add.at(K, cc.vertices[:, col], gg[:, col])

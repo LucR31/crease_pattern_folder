@@ -31,7 +31,11 @@ _scene_props = {
         name="Solver",
         items=[
             ("PROJECTION", "Projection", "Fast and stable constraint projection"),
-            ("ENERGY", "Energy", "Minimises the elastic energy; best for patterns that are not perfectly consistent"),
+            (
+                "ENERGY",
+                "Energy",
+                "Minimises the elastic energy; best for patterns that are not perfectly consistent",
+            ),
             ("PHYSICS", "Physics", "Damped time stepping, supports self collision"),
         ],
         default="PROJECTION",
@@ -50,10 +54,18 @@ _scene_props = {
         default=False,
     ),
     "origami_anim_frames": lambda: bpy.props.IntProperty(
-        name="Frames", description="Length of the animation", default=60, min=1, max=10000
+        name="Frames",
+        description="Length of the animation",
+        default=60,
+        min=1,
+        max=10000,
     ),
     "origami_anim_steps": lambda: bpy.props.IntProperty(
-        name="Steps", description="Number of intermediate shapes to bake", default=12, min=1, max=100
+        name="Steps",
+        description="Number of intermediate shapes to bake",
+        default=12,
+        min=1,
+        max=100,
     ),
     "origami_use_collision": lambda: bpy.props.BoolProperty(
         name="Use Collision", description="Enable self-collision handling", default=True

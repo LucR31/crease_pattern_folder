@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Solvers that fold a FoldModel.
 
@@ -95,7 +94,9 @@ def _projection_stage(
     return iterations, False
 
 
-def apply_all_folds(model: FoldModel, P: np.ndarray, fraction: float, iterations: int = 50) -> SolveStats:
+def apply_all_folds(
+    model: FoldModel, P: np.ndarray, fraction: float, iterations: int = 50
+) -> SolveStats:
     """PROJECTION solver. Modifies P (solver space) in place."""
     stats = SolveStats(mode="PROJECTION")
     model.reset_tracking(P)
@@ -192,7 +193,15 @@ def _dynamics_fold(
             _projection_stage(model, P, max(10, iterations // 2), False)
         # the last stage gets extra steps to settle (as in the PROJECTION solver)
         used, ok = _dynamics_stage(
-            model, P, V, steps * (4 if final else 1), dt, kinetic, viscosity, collision, stats
+            model,
+            P,
+            V,
+            steps * (4 if final else 1),
+            dt,
+            kinetic,
+            viscosity,
+            collision,
+            stats,
         )
         stats.stages += 1
         stats.iterations += used
@@ -208,7 +217,9 @@ def _dynamics_fold(
     return _finish_stats(model, P, stats)
 
 
-def solve(model: FoldModel, P: np.ndarray, fraction: float, iterations: int = 50) -> SolveStats:
+def solve(
+    model: FoldModel, P: np.ndarray, fraction: float, iterations: int = 50
+) -> SolveStats:
     """
     ENERGY solver: projection sweeps steer every stage into the right basin, then
     kinetic-damped dynamic relaxation minimises the elastic energy from there.
@@ -217,7 +228,9 @@ def solve(model: FoldModel, P: np.ndarray, fraction: float, iterations: int = 50
     energy, which for complicated patterns such as a crane is usually a
     crumpled, stretched sheet.)
     """
-    return _dynamics_fold(model, P, fraction, iterations, True, None, "ENERGY", guide=True)
+    return _dynamics_fold(
+        model, P, fraction, iterations, True, None, "ENERGY", guide=True
+    )
 
 
 def solve_physics(
@@ -228,7 +241,9 @@ def solve_physics(
     collision: Optional[SelfCollision] = None,
 ) -> SolveStats:
     """PHYSICS solver (viscous damping, optional self collision), projection-guided like ENERGY."""
-    return _dynamics_fold(model, P, fraction, iterations, False, collision, "PHYSICS", guide=True)
+    return _dynamics_fold(
+        model, P, fraction, iterations, False, collision, "PHYSICS", guide=True
+    )
 
 
 # --------------------------------------------------------------------------- public API
@@ -255,7 +270,12 @@ def fold_sequence(
     """
     P = model.rest.copy()
     model.set_fraction(0.0)
-    collision = _make_collision(model, use_collision and mode == "PHYSICS", collision_threshold, collision_strength)
+    collision = _make_collision(
+        model,
+        use_collision and mode == "PHYSICS",
+        collision_threshold,
+        collision_strength,
+    )
 
     out = []
     for frac in fractions:
@@ -269,6 +289,8 @@ def fold_sequence(
     return out
 
 
-def fold_mesh(model: FoldModel, fraction: float, **kwargs) -> Tuple[np.ndarray, SolveStats]:
+def fold_mesh(
+    model: FoldModel, fraction: float, **kwargs
+) -> Tuple[np.ndarray, SolveStats]:
     """Fold the flat sheet to `fraction` (1.0 = full crease angles). Returns (world_coords, stats)."""
     return fold_sequence(model, [fraction], **kwargs)[0]

@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Geometry helpers for the folding solver.
 
@@ -9,15 +8,7 @@ Sign convention (matches the FOLD spec):
     fold angle < 0  -> MOUNTAIN
     fold angle = 0  -> flat
 
-A "hinge" is an interior edge (i, j) shared by two triangles:
-
-        k                     triangle A = (i, j, k)   (counter-clockwise)
-       / \\                    triangle B = (j, i, l)   (counter-clockwise)
-      i---j     edge i -> j
-       \\ /
-        l
-
-so k lies on the left of i->j and l on the right (seen from the front).
+A "hinge" is an interior edge (i, j) shared by two triangles.
 """
 
 import numpy as np

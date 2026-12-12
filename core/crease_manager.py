@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
 from typing import Dict, Iterable, List, Sequence, Tuple
 
 from .crease import CreaseEdge

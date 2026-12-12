@@ -4,8 +4,8 @@ import bpy
 
 class OrigamiCrease(bpy.types.PropertyGroup):
     """
-    One crease. 
-    `angle` is the fold magnitude in radians (0 = unfolded, pi = folded flat). 
+    One crease.
+    `angle` is the fold magnitude in radians (0 = unfolded, pi = folded flat).
     `crease_type` gives the direction.
     """
 

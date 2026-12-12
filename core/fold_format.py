@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
 """
 FOLD file reader (https://github.com/edemaine/fold) - pure Python, no Blender.
 
@@ -100,7 +99,9 @@ def trace_faces(coords, edges) -> List[List[int]]:
     order = {}
     for v, nbrs in adj.items():
         x, y = coords[v][:2]
-        order[v] = sorted(nbrs, key=lambda w: math.atan2(coords[w][1] - y, coords[w][0] - x))
+        order[v] = sorted(
+            nbrs, key=lambda w: math.atan2(coords[w][1] - y, coords[w][0] - x)
+        )
 
     visited = set()
     faces = []
@@ -149,7 +150,11 @@ def parse_fold(data: dict) -> FoldPattern:
             pat.warnings.append(f"edge {i} {list(e)} is invalid, skipped")
             continue
         key = (a, b) if a < b else (b, a)
-        asg = str(assignments[i]).upper() if i < len(assignments) and assignments[i] else "U"
+        asg = (
+            str(assignments[i]).upper()
+            if i < len(assignments) and assignments[i]
+            else "U"
+        )
         ang = angles[i] if i < len(angles) else None
         if key in seen:
             pat.warnings.append(f"edge {i} duplicates edge {seen[key]}")
@@ -206,11 +211,15 @@ def parse_fold(data: dict) -> FoldPattern:
             ctype = "MOUNTAIN"
         elif asg == "V":
             ctype = "VALLEY"
-        elif asg in ("F", "U") and ang_rad:  # unassigned/flat but with an angle: trust its sign
+        elif (
+            asg in ("F", "U") and ang_rad
+        ):  # unassigned/flat but with an angle: trust its sign
             ctype = "VALLEY" if ang_rad > 0 else "MOUNTAIN"
         else:
             continue
-        magnitude = DEFAULT_FOLD_ANGLE if ang_rad is None else min(abs(ang_rad), math.pi)
+        magnitude = (
+            DEFAULT_FOLD_ANGLE if ang_rad is None else min(abs(ang_rad), math.pi)
+        )
         pat.creases[key] = (ctype, magnitude)
 
     return pat
