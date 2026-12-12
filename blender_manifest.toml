@@ -1,0 +1,26 @@
+schema_version = "1.0.0"
+
+id = "crease_pattern_folder"
+version = "0.2.0"
+name = "Crease Pattern Folder"
+tagline = "Import FOLD crease patterns and fold them with a solver"
+maintainer = "LucR31"
+type = "add-on"
+
+tags = ["Import-Export", "Mesh", "Animation"]
+
+blender_version_min = "4.2.0"
+license = ["GPL-3.0-or-later"]
+
+[permissions]
+files = "Read FOLD crease pattern files chosen by the user"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/*.zip",
+  "/tools/",
+  "/img/",
+  "/examples/",
+]
